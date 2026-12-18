@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>netstandard2.1</TargetFramework><LangVersion>9</LangVersion><AssemblyName>BoatDeck</AssemblyName><RootNamespace>BoatDeck</RootNamespace>
+    <Version>1.5.0</Version><DebugType>none</DebugType><CopyLocalLockFileAssemblies>false</CopyLocalLockFileAssemblies><GenerateDependencyFile>false</GenerateDependencyFile>
+    <Deterministic>true</Deterministic><PathMap>$(MSBuildProjectDirectory)=/src</PathMap>
+    <GameDir Condition="'$(GameDir)'==''">C:\Program Files (x86)\Steam\steamapps\common\Sea Power</GameDir>
+    <AnchorChainDir Condition="'$(AnchorChainDir)'==''">$(GameDir)\..\..\workshop\content\1286220\3380210757</AnchorChainDir>
+    <M>$(GameDir)\Sea Power_Data\Managed\</M>
+  </PropertyGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="*.xaml" LogicalName="BoatDeck.%(Filename)%(Extension)" />
+    <!-- HarmonyX comes with the mod loader; everything below is part of the game, except Anchor Chain -->
+    <PackageReference Include="HarmonyX" Version="2.9.0" ExcludeAssets="runtime" />
+    <Reference Include="Seapower-Scripts" HintPath="$(M)Seapower-Scripts.dll" Private="false" />
+    <Reference Include="Noesis.NoesisGUI" HintPath="$(M)Noesis.NoesisGUI.dll" Private="false" />
+    <Reference Include="UnityEngine.CoreModule" HintPath="$(M)UnityEngine.CoreModule.dll" Private="false" />
+    <Reference Include="UnityEngine.IMGUIModule" HintPath="$(M)UnityEngine.IMGUIModule.dll" Private="false" />
+    <Reference Include="UnityEngine.InputLegacyModule" HintPath="$(M)UnityEngine.InputLegacyModule.dll" Private="false" />
+    <Reference Include="UnityEngine.TextRenderingModule" HintPath="$(M)UnityEngine.TextRenderingModule.dll" Private="false" />
+    <!-- not used by this mod, but the game's own types cannot be compiled against without it -->
+    <Reference Include="UnityEngine.ParticleSystemModule" HintPath="$(M)UnityEngine.ParticleSystemModule.dll" Private="false" />
+    <Reference Include="UniRx" HintPath="$(M)UniRx.dll" Private="false" />
+    <Reference Include="AnchorChain" HintPath="$(AnchorChainDir)\AnchorChain.dll" Private="false" />
+  </ItemGroup>
+</Project>

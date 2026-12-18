@@ -1,0 +1,6 @@
+bin/
+obj/
+*.dll
+__pycache__/
+*.pkl
+
